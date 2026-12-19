@@ -16,15 +16,7 @@ jobs:
           gradle-version: 9.8.0
       - name: Zbuduj moda
         working-directory: rubycolosseum
-        run: gradle build --no-daemon > build.log 2>&1
-      - name: Pokaz bledy
-        if: failure()
-        working-directory: rubycolosseum
-        run: |
-          echo '## Koniec logu budowania' >> $GITHUB_STEP_SUMMARY
-          echo '~~~' >> $GITHUB_STEP_SUMMARY
-          tail -n 80 build.log >> $GITHUB_STEP_SUMMARY
-          echo '~~~' >> $GITHUB_STEP_SUMMARY
+        run: gradle build --no-daemon --console=plain
       - uses: actions/upload-artifact@v4
         with:
           name: rubycolosseum-jar
